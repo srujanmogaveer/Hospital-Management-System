@@ -1,0 +1,291 @@
+{% load static %}
+
+<!-- SweetAlert2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-dark@4/dark.css" rel="stylesheet">
+<!-- FullCalendar CSS -->
+<link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
+
+<style>
+  /* Custom Scrollbar for Cards */
+  .custom-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .custom-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+  }
+
+  /* Hover Effects */
+  .glass-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  }
+
+  .action-btn {
+    transition: all 0.2s;
+  }
+
+  .action-btn:hover {
+    transform: scale(1.05);
+  }
+
+  /* Skeleton Loader Animation */
+  @keyframes shimmer {
+    0% {
+      background-position: -468px 0;
+    }
+
+    100% {
+      background-position: 468px 0;
+    }
+  }
+
+  .skeleton-text {
+    background: #334155;
+    background-image: linear-gradient(to right, #334155 0%, #475569 20%, #334155 40%, #334155 100%);
+    background-repeat: no-repeat;
+    background-size: 800px 104px;
+    animation-duration: 1s;
+    animation-fill-mode: forwards;
+    animation-iteration-count: infinite;
+    animation-name: shimmer;
+    animation-timing-function: linear;
+    color: transparent;
+    border-radius: 4px;
+  }
+</style>
+
+<!-- Welcome & Summary Section -->
+<div style="margin-bottom: 30px;">
+  <h2 class="hero-text" style="font-size: 2rem; margin-bottom: 5px; margin-top: 0; text-align: left;">Welcome back,
+    {{patient.get_name}}</h2>
+  <p style="color: #94a3b8; margin-top: 0;">Here's your health overview for today.</p>
+</div>
+
+<!-- Summary Cards Row -->
+<div
+  style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px;">
+
+  <!-- Total Appointments -->
+  <div class="glass-card" style="margin: 0; padding: 20px; display: flex; align-items: center;">
+    <div
+      style="width: 50px; height: 50px; background: rgba(59, 130, 246, 0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+      <i class="fa fa-calendar-check-o" style="font-size: 1.5rem; color: #60a5fa;"></i>
+    </div>
+    <div>
+      <h4 style="color: #94a3b8; font-size: 0.8rem; margin: 0 0 5px 0;">Total Appointments</h4>
+      <h2 style="color: white; margin: 0; font-size: 1.8rem;">{{total_appointments}}</h2>
+    </div>
+  </div>
+
+  <!-- Status -->
+  <div class="glass-card" style="margin: 0; padding: 20px; display: flex; align-items: center;">
+    <div
+      style="width: 50px; height: 50px; background: rgba(16, 185, 129, 0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+      <i class="fa fa-heartbeat" style="font-size: 1.5rem; color: #34d399;"></i>
+    </div>
+    <div>
+      <h4 style="color: #94a3b8; font-size: 0.8rem; margin: 0 0 5px 0;">Current Status</h4>
+      {% if patient.status %}
+      <span style="color: #34d399; font-weight: 600; font-size: 1.2rem;">Admitted</span>
+      {% else %}
+      <span style="color: #fbbf24; font-weight: 600; font-size: 1.2rem;">Outpatient</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Assigned Doctor -->
+  <div class="glass-card" style="margin: 0; padding: 20px; display: flex; align-items: center;">
+    <div
+      style="width: 50px; height: 50px; background: rgba(244, 63, 94, 0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+      <i class="fa fa-user-md" style="font-size: 1.5rem; color: #fb7185;"></i>
+    </div>
+    <div>
+      <h4 style="color: #94a3b8; font-size: 0.8rem; margin: 0 0 5px 0;">Your Doctor</h4>
+      <h3 style="color: white; margin: 0; font-size: 1.1rem;">{{doctorName}}</h3>
+      <span style="color: #cbd5e1; font-size: 0.8rem;">{{doctorDepartment}}</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- Main Content Grid -->
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-bottom: 30px;">
+
+  <!-- Left Column: Upcoming Appointments -->
+  <div class="glass-card" style="margin: 0; padding: 0; max-width: none; overflow: hidden; height: 100%;">
+    <div
+      style="padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center;">
+      <h3 style="margin: 0; color: white; font-size: 1.2rem;">Upcoming Appointments</h3>
+      <a href="/patient-book-appointment" class="btn action-btn" style="padding: 8px 16px; font-size: 0.8rem;">+ New</a>
+    </div>
+
+    <div class="custom-scroll" style="max-height: 350px; overflow-y: auto; padding: 20px;">
+      {% if confirmed_appointments or pending_appointments %}
+      <!-- Pending -->
+      {% for a in pending_appointments %}
+      <div
+        style="background: rgba(255, 193, 7, 0.1); border-left: 4px solid #ffc107; padding: 15px; border-radius: 4px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h4 style="margin: 0 0 5px 0; color: #ffeb3b;">Request Pending</h4>
+          <p style="margin: 0; color: #cbd5e1; font-size: 0.9rem;">{{a.appointmentDate|date:"D, d M"}} -
+            {{a.description}}</p>
+        </div>
+        <span
+          style="font-size: 0.8rem; color: #ffeb3b; background: rgba(0,0,0,0.2); padding: 4px 8px; border-radius: 4px;">Wait
+          for approval</span>
+      </div>
+      {% endfor %}
+
+      <!-- Confirmed -->
+      {% for a in confirmed_appointments %}
+      <div
+        style="background: rgba(59, 130, 246, 0.1); border-left: 4px solid #3b82f6; padding: 15px; border-radius: 4px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h4 style="margin: 0 0 5px 0; color: white;">Confirmed Appointment</h4>
+          <p style="margin: 0; color: #cbd5e1; font-size: 0.9rem;">{{a.appointmentDate|date:"l, d F Y"}}</p>
+          <p style="margin: 5px 0 0 0; color: #94a3b8; font-size: 0.85rem;">Dr. {{a.doctorName}}</p>
+        </div>
+        <div style="text-align: right;">
+          <!-- Countdown or Action -->
+          <button class="btn action-btn"
+            onclick="showAppointmentDetails('{{a.doctorName}}', '{{a.appointmentDate}}', '{{a.description}}')"
+            style=" background: rgba(59, 130, 246, 0.3); padding: 6px 12px; font-size: 0.8rem;">Details</button>
+        </div>
+      </div>
+      {% endfor %}
+      {% else %}
+      <div style="text-align: center; padding: 40px; color: #94a3b8;">
+        <i class="fa fa-calendar-times-o" style="font-size: 3rem; margin-bottom: 10px; opacity: 0.5;"></i>
+        <p>No upcoming appointments.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Right Column: Quick Actions & Doctor Contact -->
+  <div style="display: flex; flex-direction: column; gap: 20px;">
+
+    <!-- Quick Actions -->
+    <div class="glass-card" style="margin: 0; padding: 20px;">
+      <h3 style="margin: 0 0 15px 0; color: white; font-size: 1.1rem;">Quick Actions</h3>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <a href="/patient-book-appointment" class="action-btn"
+          style="background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; padding: 15px; border-radius: 8px; text-align: center; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+          <i class="fa fa-plus-circle" style="font-size: 1.2rem;"></i>
+          <span style="font-size: 0.8rem;">Book Appt</span>
+        </a>
+        <a href="/patient-view-doctor" class="action-btn"
+          style="background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.3); color: #60a5fa; padding: 15px; border-radius: 8px; text-align: center; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+          <i class="fa fa-user-md" style="font-size: 1.2rem;"></i>
+          <span style="font-size: 0.8rem;">Find Doctor</span>
+        </a>
+        <a href="/patient-discharge" class="action-btn"
+          style="background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(245, 158, 11, 0.3); color: #fbbf24; padding: 15px; border-radius: 8px; text-align: center; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+          <i class="fa fa-file-text-o" style="font-size: 1.2rem;"></i>
+          <span style="font-size: 0.8rem;">My Bills</span>
+        </a>
+        <button onclick="showSupportInfo()" class="action-btn"
+          style="background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(139, 92, 246, 0.3); color: #a78bfa; padding: 15px; border-radius: 8px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+          <i class="fa fa-question-circle" style="font-size: 1.2rem;"></i>
+          <span style="font-size: 0.8rem;">Help</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Doctor Contact Mini -->
+    <div class="glass-card" style="margin: 0; padding: 20px;">
+      <h3 style="margin: 0 0 15px 0; color: white; font-size: 1.1rem;">Assigned Doctor</h3>
+      <div style="display: flex; align-items: center; margin-bottom: 15px;">
+        <img src="{% static 'images/admin.png' %}"
+          style="width: 40px; height: 40px; border-radius: 50%; margin-right: 10px;">
+        <div>
+          <h4 style="margin: 0; color: white;">{{doctorName}}</h4>
+          <p style="margin: 0; color: #cbd5e1; font-size: 0.8rem;">{{doctorMobile}}</p>
+        </div>
+      </div>
+      <button class="btn action-btn"
+        style="width: 100%; background: transparent; border: 1px solid rgba(255,255,255,0.2); font-size: 0.9rem;"
+        onclick="location.href='tel:{{doctorMobile}}'">Call Now</button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Medical History Table -->
+{% if discharges %}
+<div class="glass-card" style="margin: 0; padding: 0; overflow: hidden;">
+  <div style="padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+    <h3 style="margin: 0; color: white; font-size: 1.2rem;">Recent Medical History</h3>
+  </div>
+  <div style="padding: 20px;">
+    <table class="glass-table">
+      <thead>
+        <tr>
+          <th>Admit Date</th>
+          <th>Release Date</th>
+          <th>Days</th>
+          <th>Doctor</th>
+          <th>Bill Amount</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in discharges %}
+        <tr>
+          <td>{{d.admitDate}}</td>
+          <td>{{d.releaseDate}}</td>
+          <td>{{d.daySpent}}</td>
+          <td>{{d.assignedDoctorName}}</td>
+          <td>${{d.total}}</td>
+          <td><a href="/download-pdf/{{d.patientId}}" class="btn" style="padding: 5px 10px; font-size: 0.8rem;">View
+              Bill</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  function showAppointmentDetails(doctor, date, desc) {
+    Swal.fire({
+      title: 'Appointment Details',
+      html: `
+              <div style="text-align: left; color: #cbd5e1;">
+                  <p><strong>Doctor:</strong> ${doctor}</p>
+                  <p><strong>Date:</strong> ${date}</p>
+                  <p><strong>Description:</strong> ${desc}</p>
+              </div>
+          `,
+      background: '#1e293b',
+      color: '#fff',
+      confirmButtonColor: '#3b82f6'
+    });
+  }
+
+  function showSupportInfo() {
+    Swal.fire({
+      title: 'Need Help?',
+      text: 'Contact support at support@hospital.com or call 1-800-HOSPITAL',
+      icon: 'question',
+      background: '#1e293b',
+      color: '#fff',
+      confirmButtonColor: '#3b82f6'
+    });
+  }
+</script>

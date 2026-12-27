@@ -1,0 +1,66 @@
+{% extends 'hospital/homebase.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="glass-card" style="max-width: 500px;">
+  <h2>Contact Us</h2>
+  <p style="text-align: center; color: #cbd5e1; margin-bottom: 30px;">
+    We value your feedback. Send us a message!
+  </p>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <!-- Render form fields manually or iterate if needed, but for simple 'form.as_p', we wrap it -->
+    <div class="form-group" style="text-align: left;">
+      <!-- Depending on how the form is defined in Django, as_p might output p tags. 
+             We'll style p tags within this block to ensure they look good. -->
+      <style>
+        .contact-form-wrapper p {
+          margin-bottom: 15px;
+        }
+
+        .contact-form-wrapper label {
+          display: block;
+          margin-bottom: 5px;
+          color: #cbd5e1;
+          font-weight: 500;
+        }
+
+        .contact-form-wrapper input[type="text"],
+        .contact-form-wrapper input[type="email"],
+        .contact-form-wrapper textarea {
+          width: 100%;
+          background: rgba(15, 23, 42, 0.6);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 12px;
+          color: white;
+          padding: 12px;
+        }
+      </style>
+      <div class="contact-form-wrapper">
+        {{ form.as_p }}
+      </div>
+    </div>
+
+    <button type="submit" class="btn">Send Message</button>
+  </form>
+</div>
+
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+{% if success %}
+<script>
+  Swal.fire({
+    title: 'Success!',
+    text: 'Message Sent Successfully',
+    icon: 'success',
+    confirmButtonText: 'OK',
+    confirmButtonColor: '#3085d6',
+    background: '#1e293b',
+    color: '#fff'
+  });
+</script>
+{% endif %}
+{% endblock content %}

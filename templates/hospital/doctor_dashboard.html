@@ -1,0 +1,66 @@
+{% extends 'hospital/doctor_base.html' %}
+{% load static %}
+{% block content %}
+
+{% include 'hospital/doctor_dashboard_cards.html' %}
+
+{% if reminders %}
+<div class="glass-card"
+  style="margin-bottom: 20px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2);">
+  <div style="padding: 15px; display: flex; align-items: center; justify-content: space-between;">
+    <h3 style="margin: 0; font-size: 1.1rem; color: #fca5a5;"><i class="fa fa-bell"></i> Reminders for Tomorrow</h3>
+  </div>
+  <div style="padding: 0 15px 15px;">
+    {% for r in reminders %}
+    <div
+      style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <strong style="color: white;">{{r.patientName}}</strong> - {{r.description}}
+        <br>
+        <span style="font-size: 0.9em; color: #cbd5e1;">{{r.appointmentDate}}</span>
+      </div>
+      <a href="{% url 'doctor-dismiss-reminder' r.id %}"
+        style="background: rgba(239, 68, 68, 0.2); color: #fca5a5; padding: 5px 10px; border-radius: 4px; font-size: 0.8em; text-decoration: none;">Dismiss</a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<!-- Recent Appointments Table -->
+<div class="glass-card" style="margin: 0; max-width: none; padding: 0; overflow: hidden;">
+  <div style="background: rgba(255,255,255,0.05); padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+    <h3 style="margin: 0; font-size: 1.25rem; font-weight: 600;">Recent Appointments For You</h3>
+  </div>
+
+  <div style="padding: 20px;">
+    <table class="glass-table">
+      <thead>
+        <tr>
+          <th>Patient Name</th>
+          <th>Picture</th>
+          <th>Description</th>
+          <th>Mobile</th>
+          <th>Address</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a,p in appointments %}
+        <tr>
+          <td>{{a.patientName}}</td>
+          <td><img
+              src="{% if p.profile_pic %}{{ p.profile_pic.url }}{% else %}{% static 'images/admin.png' %}{% endif %}"
+              alt="Profile Pic" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;" /></td>
+          <td>{{a.description}}</td>
+          <td>{{p.mobile}}</td>
+          <td>{{p.address}}</td>
+          <td>{{a.appointmentDate}}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock content %}

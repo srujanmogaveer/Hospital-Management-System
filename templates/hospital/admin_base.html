@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="shortcut icon" type="image/png" href="{% static 'favicon.png' %}" />
+
+  <style>
+    /* Dashboard specific layout */
+    .dashboard-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      z-index: 100;
+      padding-top: 20px;
+    }
+
+    .main-content {
+      flex-grow: 1;
+      padding: 40px;
+      margin-left: 260px;
+      /* Width of sidebar */
+    }
+
+    .sidebar-header {
+      text-align: center;
+      padding-bottom: 30px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar-header img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 10px;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar-menu li a {
+      display: block;
+      padding: 15px 30px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+    }
+
+    .sidebar-menu li a i {
+      margin-right: 15px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .sidebar-menu li a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-right: 3px solid #6366f1;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+        /* Hide for mobile for now, or add hamburger toggle later */
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-overlay"></div>
+  <div class="orb"></div>
+
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar glass-sidebar">
+      <div class="sidebar-header">
+        <img src="{% static 'images/adminpropic.png' %}" alt="Admin">
+        <h3 style="font-size: 1.2rem; margin: 0;">{{request.user.first_name}}</h3>
+        <span style="font-size: 0.9rem; color: #94a3b8;">Administrator</span>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li>
+          <a href="/admin-dashboard"><i class="fa fa-tachometer"></i> Dashboard</a>
+        </li>
+        <li>
+          <a href="/admin-doctor"><i class="fa fa-user-md"></i> Doctors</a>
+        </li>
+        <li>
+          <a href="/admin-patient"><i class="fa fa-wheelchair"></i> Patients</a>
+        </li>
+        <li>
+          <a href="/admin-appointment"><i class="fa fa-calendar"></i> Appointments</a>
+        </li>
+        <li style="margin-top: 40px;">
+          <a href="/logout" style="color: #f87171;"><i class="fa fa-sign-out"></i> Logout</a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      {% block content %}
+      {% endblock %}
+    </main>
+  </div>
+
+</body>
+
+</html>

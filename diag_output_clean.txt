@@ -1,0 +1,8 @@
+--- DIAGNOSTICS ---
+Total Patients: 2
+Active Patients (status=True): 2
+Discharged IDs: [1, 2, 2, 2, 3, 4]
+Visible Patients in Discharge View: 0
+ - ID: 3, Name: prajwal poojary, Status: Active, UserID: 11
+ - ID: 4, Name: pankaj bhave, Status: Active, UserID: 12
+-------------------

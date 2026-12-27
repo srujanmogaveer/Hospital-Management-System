@@ -1,0 +1,38 @@
+{% extends 'hospital/admin_base.html' %}
+{% load static %}
+{% block content %}
+
+<h2 class="hero-text fade-in">Manage Doctors</h2>
+<div class="action-cards-grid fade-in">
+
+  <a href="admin-view-doctor" class="action-card action-card-blue">
+    <div class="action-card-icon">
+      <i class="fas fa-user-md"></i>
+    </div>
+    <div class="action-card-title">Doctor List</div>
+  </a>
+
+  <a href="admin-add-doctor" class="action-card action-card-blue">
+    <div class="action-card-icon">
+      <i class="fas fa-plus-circle"></i>
+    </div>
+    <div class="action-card-title">Add Doctor</div>
+  </a>
+
+  <a href="admin-approve-doctor" class="action-card action-card-red">
+    <div class="action-card-icon">
+      <i class="fas fa-check-circle"></i>
+    </div>
+    <div class="action-card-title">Approve Doctor</div>
+  </a>
+
+  <a href="admin-view-doctor-specialisation" class="action-card action-card-blue">
+    <div class="action-card-icon">
+      <i class="fas fa-stethoscope"></i>
+    </div>
+    <div class="action-card-title">Specialization</div>
+  </a>
+
+</div>
+
+{% endblock content %}

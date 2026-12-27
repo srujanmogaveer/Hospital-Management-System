@@ -1,0 +1,3 @@
+Server DB Path: C:\Users\Prajwal\Documents\hospitalmanagement-master()\hospitalmanagement-master\db.sqlite3
+Current User: 11 - prajwal12
+Appts for user: 0

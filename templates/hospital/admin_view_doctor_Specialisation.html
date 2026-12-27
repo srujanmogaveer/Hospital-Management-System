@@ -1,0 +1,28 @@
+{% extends 'hospital/admin_base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="glass-card-large">
+  <h2 style="margin-bottom: 30px; font-weight: 600;">Doctor Specializations</h2>
+
+  <div class="table-container">
+    <table class="glass-table">
+      <thead>
+        <tr>
+          <th>Department</th>
+          <th>Doctor Name</th>
+          <th>Mobile</th>
+        </tr>
+      </thead>
+      {% for d in doctors %}
+      <tr>
+        <td>{{d.department}}</td>
+        <td>{{d.get_name}}</td>
+        <td>{{d.mobile}}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+
+{% endblock content %}

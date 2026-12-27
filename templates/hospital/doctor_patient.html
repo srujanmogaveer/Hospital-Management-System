@@ -1,0 +1,25 @@
+{% extends 'hospital/doctor_base.html' %}
+{% load static %}
+{% block content %}
+
+<h2 style="margin-bottom: 30px; font-weight: 600;">Managed Patients</h2>
+
+<div class="action-cards-grid">
+  <!-- View Patient Record -->
+  <a href="/doctor-view-patient" class="action-card action-card-blue">
+    <div class="action-card-icon">
+      <i class="fas fa-user-injured"></i>
+    </div>
+    <div class="action-card-title">Your Patient Record</div>
+  </a>
+
+  <!-- View Discharged Patient -->
+  <a href="/doctor-view-discharge-patient" class="action-card action-card-red">
+    <div class="action-card-icon">
+      <i class="fas fa-user-check"></i>
+    </div>
+    <div class="action-card-title">Your Discharged Patient</div>
+  </a>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,9 @@
+--- DIAGNOSTICS START ---
+Total Patients: 2
+Patient: prajwal poojary (ID: 3, UserID: 11, Status: True)
+Patient: pankaj bhave (ID: 4, UserID: 12, Status: True)
+
+Total Appointments: 2
+Appt ID: 3 | PatientID: 8 | DoctorID: 3 | Status: True | Desc: achne , pigmentation
+Appt ID: 4 | PatientID: 8 | DoctorID: 3 | Status: True | Desc: heart ache
+--- DIAGNOSTICS END ---

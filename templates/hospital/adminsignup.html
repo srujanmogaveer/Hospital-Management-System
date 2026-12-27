@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+{% block title %}Admin Signup{% endblock %}
+
+{% block content %}
+<div class="glass-card" style="max-width: 800px;">
+  <div class="icon-container">👨‍💼</div>
+  <h2>Admin Registration</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+    <div class="form-row" style="display: flex; gap: 20px; flex-wrap: wrap;">
+      <div class="form-group" style="flex: 1; min-width: 300px;">
+        {% render_field form.first_name class="form-control" placeholder="First Name" %}
+      </div>
+      <div class="form-group" style="flex: 1; min-width: 300px;">
+        {% render_field form.last_name class="form-control" placeholder="Last Name" %}
+      </div>
+    </div>
+    <div class="form-row" style="display: flex; gap: 20px; flex-wrap: wrap;">
+      <div class="form-group" style="flex: 1; min-width: 300px;">
+        {% render_field form.username class="form-control" placeholder="Username" %}
+      </div>
+      <div class="form-group" style="flex: 1; min-width: 300px;">
+        {% render_field form.password class="form-control" placeholder="Password" %}
+      </div>
+    </div>
+
+    <button class="btn" type="submit">Register</button>
+  </form>
+
+  <div style="text-align: center; margin-top: 20px;">
+    <span style="color: #cbd5e1;">Already have an account? </span>
+    <a href="adminlogin" style="color: #4ade80; text-decoration: none; font-weight: bold;">Login here</a>
+  </div>
+</div>
+{% endblock %}

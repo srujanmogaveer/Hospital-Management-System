@@ -1,0 +1,60 @@
+{% extends 'hospital/admin_base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  .profile-img-small {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+  }
+</style>
+
+<div class="glass-card-large">
+  <h2 style="margin-bottom: 30px; font-weight: 600;">Doctor Approvals Required</h2>
+
+  <div class="table-container">
+    <table class="glass-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Profile Picture</th>
+          <th>Mobile</th>
+          <th>Address</th>
+          <th>Department</th>
+          <th>Approve</th>
+          <th>Reject</th>
+        </tr>
+      </thead>
+      {% for d in doctors %}
+      <tr>
+        <td>{{d.get_name}}</td>
+        <td>
+          {% if d.profile_pic %}
+          <img src="{{d.profile_pic.url}}" alt="Profile Pic" class="profile-img-small" />
+          {% else %}
+          <img src="{% static 'images/doctor.png' %}" alt="Profile Pic" class="profile-img-small" />
+          {% endif %}
+        </td>
+        <td>{{d.mobile}}</td>
+        <td>{{d.address}}</td>
+        <td><span class="badge warning">{{d.department}}</span></td>
+        <td>
+          <a class="btn-action btn-approve" href="{% url 'approve-doctor' d.id  %}" title="Approve">
+            <i class="fas fa-check"></i>
+          </a>
+        </td>
+        <td>
+          <a class="btn-action btn-reject" href="{% url 'reject-doctor' d.id  %}" title="Reject">
+            <i class="fas fa-times"></i>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+
+{% endblock content %}

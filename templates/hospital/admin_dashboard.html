@@ -1,0 +1,291 @@
+{% extends 'hospital/admin_base.html' %}
+{% load static %}
+{% block content %}
+
+
+
+<!-- Dashboard Stats Cards -->
+{% include 'hospital/admin_dashboard_cards.html' %}
+
+<!-- Recent Activity Tables -->
+<div class="dashboard-tables-grid">
+
+  <!-- Recent Doctors -->
+  <div class="glass-card table-card">
+    <h3 class="card-title">Recent Doctors</h3>
+    <div class="table-responsive-sm">
+      <table class="glass-table table-sm">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Mobile</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        {% for d in doctors %}
+        <tr>
+          <td>{{d.get_name}}</td>
+          <td>{{d.department}}</td>
+          <td>{{d.mobile}}</td>
+          <td>
+            {% if d.status %}
+            <span class="badge success">Permanent</span>
+            {% else %}
+            <span class="badge warning">On Hold</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+
+  <!-- Recent Patients -->
+  <div class="glass-card table-card">
+    <h3 class="card-title">Recent Patients</h3>
+    <div class="table-responsive-sm">
+      <table class="glass-table table-sm">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Symptoms</th>
+            <th>Mobile</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        {% for p in patients %}
+        <tr>
+          <td>{{p.get_name}}</td>
+          <td>{{p.symptoms}}</td>
+          <td>{{p.mobile}}</td>
+          <td>
+            {% if p.status %}
+            <span class="badge success">Admitted</span>
+            {% else %}
+            <span class="badge warning">On Hold</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Revenue and Appointments Row -->
+<div class="dashboard-tables-grid" style="margin-top: 30px;">
+
+  <!-- Revenue by Patients -->
+  <div class="glass-card table-card">
+    <h3 class="card-title">
+      <i class="fas fa-file-invoice-dollar" style="color: #4ade80; margin-right: 10px;"></i>
+      Revenue by Patients
+      <span style="float: right; font-size: 0.9rem; color: #4ade80;">Total: ₹{{ total_revenue }}</span>
+    </h3>
+    <div class="table-responsive-sm">
+      <table class="glass-table table-sm">
+        <thead>
+          <tr>
+            <th>Patient Name</th>
+            <th>Admit Date</th>
+            <th>Discharge Date</th>
+            <th>Bill Total</th>
+          </tr>
+        </thead>
+        {% for d in recent_discharges %}
+        <tr>
+          <td>{{d.patientName}}</td>
+          <td>{{d.admitDate}}</td>
+          <td>{{d.releaseDate}}</td>
+          <td style="font-weight: bold; color: #4ade80;">₹{{d.total}}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+
+  <!-- Recent Appointments -->
+  <div class="glass-card table-card">
+    <h3 class="card-title">
+      <i class="fas fa-calendar-alt" style="color: #3b82f6; margin-right: 10px;"></i>
+      Recent Appointments
+    </h3>
+    <div class="table-responsive-sm">
+      <table class="glass-table table-sm">
+        <thead>
+          <tr>
+            <th>Doctor Name</th>
+            <th>Patient Name</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        {% for a in recent_appointments %}
+        <tr>
+          <td>{{a.doctorName}}</td>
+          <td>{{a.patientName}}</td>
+          <td>{{a.appointmentDate}}</td>
+          <td>
+            {% if a.status %}
+            <span class="badge success">Approved</span>
+            {% else %}
+            <span class="badge warning">Pending</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+
+  <!-- Total Revenue Overview with Menu -->
+  <!-- Total Revenue Overview with Menu -->
+  <div class="glass-card table-card">
+    <div class="card-title-wrapper"
+      style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0px;">
+      <h3 class="card-title" style="margin: 0; font-size: 1.2rem; display: flex; align-items: center;">
+        <i class="fas fa-chart-line" style="color: #fbbf24; margin-right: 10px;"></i>
+        Total Revenue <span id="revenue-period-label"
+          style="font-size: 0.7em; opacity: 0.6; margin-left: 8px; font-weight: normal;">(Monthly)</span>
+      </h3>
+    </div>
+
+    <div class="table-responsive-sm">
+
+      <!-- MONTHLY TABLE -->
+      <table id="monthly-revenue-table" class="glass-table table-sm">
+        <thead>
+          <tr>
+            <th>Period</th>
+            <th>Revenue</th>
+          </tr>
+        </thead>
+        {% for m in revenue_monthly %}
+        <tr>
+          <td>{{m.month|date:"F Y"}}</td>
+          <td style="font-weight: bold; color: #fbbf24;">₹{{m.total}}</td>
+        </tr>
+        {% endfor %}
+      </table>
+
+      <!-- YEARLY TABLE (Hidden by default) -->
+      <table id="yearly-revenue-table" class="glass-table table-sm" style="display: none;">
+        <thead>
+          <tr>
+            <th>Period</th>
+            <th>Revenue</th>
+          </tr>
+        </thead>
+        {% for y in revenue_yearly %}
+        <tr>
+          <td>{{y.year|date:"Y"}}</td>
+          <td style="font-weight: bold; color: #fbbf24;">₹{{y.total}}</td>
+        </tr>
+        {% endfor %}
+      </table>
+
+    </div>
+  </div>
+
+  <script>
+    function toggleDropdown() {
+      var dropdown = document.getElementById("revenueDropdown");
+      if (dropdown.style.display === "block") {
+        dropdown.style.display = "none";
+      } else {
+        dropdown.style.display = "block";
+      }
+    }
+
+    // Close dropdown when clicking outside
+    window.onclick = function (event) {
+      if (!event.target.matches('.menu-btn') && !event.target.matches('.menu-btn i')) {
+        var dropdown = document.getElementById("revenueDropdown");
+        if (dropdown && dropdown.style.display === "block") {
+          dropdown.style.display = "none";
+        }
+      }
+    }
+
+    function showRevenue(period) {
+      var monthlyTable = document.getElementById("monthly-revenue-table");
+      var yearlyTable = document.getElementById("yearly-revenue-table");
+      var label = document.getElementById("revenue-period-label");
+
+      // Hide dropdown
+      document.getElementById("revenueDropdown").style.display = "none";
+
+      if (period === 'monthly') {
+        monthlyTable.style.display = "table";
+        yearlyTable.style.display = "none";
+        label.textContent = "(Monthly)";
+      } else {
+        monthlyTable.style.display = "none";
+        yearlyTable.style.display = "table";
+        label.textContent = "(Yearly)";
+      }
+    }
+  </script>
+
+</div>
+
+<style>
+  .dashboard-tables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 30px;
+    margin-top: 10px;
+  }
+
+  .table-card {
+    margin: 0;
+    /* Override default glass-card margin */
+    max-width: 100%;
+    padding: 30px;
+  }
+
+  .card-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  /* Small table variants for dashboard */
+  .table-sm th,
+  .table-sm td {
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+
+  .badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .badge.success {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+  }
+
+  .badge.warning {
+    background: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+  }
+
+  @media (max-width: 1000px) {
+    .dashboard-tables-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{% endblock content %}

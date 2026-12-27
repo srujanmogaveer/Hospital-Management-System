@@ -1,0 +1,25 @@
+{% extends 'hospital/doctor_base.html' %}
+{% load static %}
+{% block content %}
+
+<h2 style="margin-bottom: 30px; font-weight: 600;">Appointment Management</h2>
+
+<div class="action-cards-grid">
+  <!-- View Appointments -->
+  <a href="/doctor-view-appointment" class="action-card action-card-blue">
+    <div class="action-card-icon">
+      <i class="fas fa-calendar-check"></i>
+    </div>
+    <div class="action-card-title">View Your Appointments</div>
+  </a>
+
+  <!-- Delete Appointments -->
+  <a href="/doctor-delete-appointment" class="action-card action-card-red">
+    <div class="action-card-icon">
+      <i class="fas fa-trash-alt"></i>
+    </div>
+    <div class="action-card-title">Cancel Appointments</div>
+  </a>
+</div>
+
+{% endblock content %}

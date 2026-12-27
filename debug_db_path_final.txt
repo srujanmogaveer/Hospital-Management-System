@@ -1,0 +1,4 @@
+CWD: C:\Users\Prajwal\Documents\hospitalmanagement-master()\hospitalmanagement-master
+RESOLVED DB PATH: C:\Users\Prajwal\Documents\hospitalmanagement-master()\hospitalmanagement-master\db.sqlite3
+DB File EXISTS at this path.
+Size: 167936 bytes

@@ -1,0 +1,64 @@
+{% extends 'hospital/admin_base.html' %}
+{% load widget_tweaks %}
+{% block content %}
+
+<h2 style="text-align:center; color:white; font-family:'Poppins', sans-serif;">Book Appointment</h2>
+<div class="glass-card">
+  <form method="post">
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label style="color: #cbd5e1; margin-bottom: 8px; display: block;">Description</label>
+      {% render_field appointmentForm.description class="form-control" placeholder="Enter Description" %}
+    </div>
+
+    <div class="form-group">
+      <label style="color: #cbd5e1; margin-bottom: 8px; display: block;">Date</label>
+      {% render_field appointmentForm.appointmentDate class="form-control" %}
+    </div>
+
+    <div class="form-group">
+      <label style="color: #cbd5e1; margin-bottom: 8px; display: block;">Doctor Name</label>
+      {% render_field appointmentForm.doctorId class="form-control" %}
+    </div>
+
+    <div class="form-group">
+      <label style="color: #cbd5e1; margin-bottom: 8px; display: block;">Patient Name</label>
+      {% render_field appointmentForm.patientId class="form-control" %}
+    </div>
+
+    <button type="submit" class="btn">Book Appointment</button>
+
+  </form>
+</div>
+
+<style>
+  /* Clean up the form fields rendered by widget_tweaks */
+  select.form-control,
+  input.form-control,
+  textarea.form-control {
+    width: 100%;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: white;
+    outline: none;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  select.form-control option {
+    background: #1e1b4b;
+    color: white;
+  }
+
+  /* Remove bootstrap default focus */
+  .form-control:focus {
+    background: rgba(15, 23, 42, 0.8);
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+  }
+</style>
+
+{% endblock content %}

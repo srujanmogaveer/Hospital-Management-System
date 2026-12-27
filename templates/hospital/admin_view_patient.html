@@ -1,0 +1,60 @@
+{% extends 'hospital/admin_base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  .profile-img-small {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+  }
+</style>
+
+<div class="glass-card-large">
+  <h2 style="margin-bottom: 30px; font-weight: 600;">Patient List</h2>
+
+  <div class="table-container">
+    <table class="glass-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Profile Picture</th>
+          <th>Symptoms</th>
+          <th>Mobile</th>
+          <th>Address</th>
+          <th>Update</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+      {% for p in patients %}
+      <tr>
+        <td>{{p.get_name}}</td>
+        <td>
+          {% if p.profile_pic %}
+          <img src="{{p.profile_pic.url}}" alt="Profile Pic" class="profile-img-small" />
+          {% else %}
+          <img src="{% static 'images/patient.jpg' %}" alt="Profile Pic" class="profile-img-small" />
+          {% endif %}
+        </td>
+        <td>{{p.symptoms}}</td>
+        <td>{{p.mobile}}</td>
+        <td>{{p.address}}</td>
+        <td>
+          <a class="btn-action btn-blue" href="{% url 'update-patient' p.id  %}" title="Update">
+            <i class="fas fa-pen-to-square"></i>
+          </a>
+        </td>
+        <td>
+          <a class="btn-action btn-reject" href="{% url 'delete-patient-from-hospital' p.id  %}" title="Delete">
+            <i class="fas fa-trash"></i>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+
+{% endblock content %}

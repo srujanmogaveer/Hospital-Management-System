@@ -1,0 +1,31 @@
+{% extends 'hospital/admin_base.html' %}
+{% load static %}
+{% block content %}
+
+<h2 class="hero-text fade-in">Manage Appointments</h2>
+<div class="action-cards-grid fade-in">
+
+  <a href="admin-view-appointment" class="action-card action-card-blue">
+    <div class="action-card-icon">
+      <i class="fas fa-calendar-alt"></i>
+    </div>
+    <div class="action-card-title">View Appointment</div>
+  </a>
+
+  <a href="admin-add-appointment" class="action-card action-card-blue">
+    <div class="action-card-icon">
+      <i class="fas fa-calendar-plus"></i>
+    </div>
+    <div class="action-card-title">Book Appointment</div>
+  </a>
+
+  <a href="admin-approve-appointment" class="action-card action-card-red">
+    <div class="action-card-icon">
+      <i class="fas fa-check-circle"></i>
+    </div>
+    <div class="action-card-title">Approve Appointment</div>
+  </a>
+
+</div>
+
+{% endblock content %}

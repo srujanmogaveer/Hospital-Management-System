@@ -1,0 +1,50 @@
+{% extends 'hospital/doctor_base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  .profile-img-small {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+  }
+</style>
+
+<div class="glass-card-large">
+  <h2 style="margin-bottom: 30px; font-weight: 600;">Your Appointments</h2>
+
+  <div class="table-container">
+    <table class="glass-table">
+      <thead>
+        <tr>
+          <th>Patient Name</th>
+          <th>Picture</th>
+          <th>Description</th>
+          <th>Mobile</th>
+          <th>Address</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      {% for a,p in appointments %}
+      <tr>
+        <td>{{a.patientName}}</td>
+        <td>
+          {% if p.profile_pic %}
+          <img src="{{p.profile_pic.url}}" alt="Profile Pic" class="profile-img-small" />
+          {% else %}
+          <img src="{% static 'images/patient.jpg' %}" alt="Profile Pic" class="profile-img-small" />
+          {% endif %}
+        </td>
+        <td>{{a.description}}</td>
+        <td>{{p.mobile}}</td>
+        <td>{{p.address}}</td>
+        <td>{{a.appointmentDate}}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,205 @@
+{% extends 'hospital/patient_base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  /* Custom Styles to match the design */
+  .design-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  .design-search-container {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+
+  .design-search-input {
+    background: rgba(30, 41, 59, 1);
+    /* Dark slate background */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    /* Pill shape */
+    padding: 10px 20px;
+    color: white;
+    min-width: 250px;
+    outline: none;
+  }
+
+  .design-search-input:focus {
+    border-color: #6366f1;
+  }
+
+  .design-search-btn {
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 25px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .design-search-btn:hover {
+    transform: scale(1.05);
+  }
+
+  .design-card {
+    background: rgba(30, 41, 59, 0.6);
+    /* Slightly lighter than page bg */
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  }
+
+  .design-card-header {
+    background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+    /* Blue to Purple gradient */
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .design-card-title {
+    color: white;
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+
+  .design-total-badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+  }
+
+  .design-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .design-table th {
+    text-align: left;
+    padding: 20px 30px;
+    color: #94a3b8;
+    /* Slate 400 */
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .design-table td {
+    padding: 20px 30px;
+    color: white;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    vertical-align: middle;
+  }
+
+  .design-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .profile-circle {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .design-book-btn {
+    display: inline-flex;
+    align-items: center;
+    color: #60a5fa;
+    text-decoration: none;
+    font-size: 0.9rem;
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+  }
+
+  .design-book-btn:hover {
+    background: #60a5fa;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(96, 165, 250, 0.3);
+  }
+</style>
+
+<!-- Header Section -->
+<div class="design-header-row">
+  <h2 class="hero-text" style="font-size: 2rem; margin: 0; text-align: left;">Find a Specialist</h2>
+
+  <form action="/searchdoctor" method="get" class="design-search-container">
+    <input class="design-search-input" type="search" placeholder="Search doctors..." name="query" aria-label="Search">
+    <button class="design-search-btn" type="submit">
+      <i class="fa fa-search"></i> Search
+    </button>
+  </form>
+</div>
+
+<!-- Main Table Card -->
+{% if doctors %}
+<div class="design-card">
+  <div class="design-card-header">
+    <h3 class="design-card-title">Doctor List</h3>
+    <span class="design-total-badge">Total: {{doctors|length}}</span>
+  </div>
+
+  <div style="overflow-x: auto;">
+    <table class="design-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Profile</th>
+          <th>Department</th>
+          <th>Mobile</th>
+          <th>Address</th>
+          <th style="text-align: right;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in doctors %}
+        <tr>
+          <td style="font-weight: 500;">Dr. {{d.get_name}}</td>
+          <td>
+            <img src="{% if d.profile_pic %}{{ d.profile_pic.url }}{% else %}{% static 'images/admin.png' %}{% endif %}"
+              class="profile-circle" alt="Profile" />
+          </td>
+          <td>{{d.department}}</td>
+          <td>{{d.mobile}}</td>
+          <td>{{d.address}}</td>
+          <td style="text-align: right;">
+            <a href="/patient-book-appointment" class="design-book-btn">
+              Book <i class="fa fa-chevron-right" style="font-size: 0.7rem; margin-left: 5px;"></i>
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="design-card" style="padding: 50px; text-align: center;">
+  <i class="fa fa-user-md" style="font-size: 3rem; color: #475569; margin-bottom: 20px;"></i>
+  <h3 style="color: #cbd5e1;">No Doctors Found</h3>
+  <a href="/patient-view-doctor" class="design-search-btn"
+    style="display: inline-flex; width: auto; justify-content: center; margin-top: 20px;">Clear Search</a>
+</div>
+{% endif %}
+
+{% endblock content %}

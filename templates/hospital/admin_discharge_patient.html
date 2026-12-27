@@ -1,0 +1,69 @@
+{% extends 'hospital/admin_base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="glass-card-large">
+  <h2 style="margin-bottom: 30px; font-weight: 600;">Discharge Patient</h2>
+
+  <!-- Search Bar -->
+  <div class="search-container" style="margin-bottom: 20px;">
+    <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="Search for names..." class="glass-input"
+      style="width: 100%; padding: 12px 20px; box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: white; outline: none;">
+  </div>
+
+  <script>
+    function searchTable() {
+      // Declare variables
+      var input, filter, table, tr, td, i, txtValue;
+      input = document.getElementById("searchInput");
+      filter = input.value.toUpperCase();
+      table = document.querySelector(".glass-table");
+      tr = table.getElementsByTagName("tr");
+
+      // Loop through all table rows, and hide those who don't match the search query
+      for (i = 0; i < tr.length; i++) {
+        // Search by Name (index 0) and Doctor Name (index 1)
+        tdName = tr[i].getElementsByTagName("td")[0];
+        tdDoctor = tr[i].getElementsByTagName("td")[1];
+
+        if (tdName || tdDoctor) {
+          txtValueName = tdName.textContent || tdName.innerText;
+          txtValueDoctor = tdDoctor.textContent || tdDoctor.innerText;
+
+          if (txtValueName.toUpperCase().indexOf(filter) > -1 || txtValueDoctor.toUpperCase().indexOf(filter) > -1) {
+            tr[i].style.display = "";
+          } else {
+            tr[i].style.display = "none";
+          }
+        }
+      }
+    }
+  </script>
+
+  <div class="table-container">
+    <table class="glass-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Doctor Name</th>
+          <th>Mobile</th>
+          <th>Discharge</th>
+        </tr>
+      </thead>
+      {% for p in patients %}
+      <tr>
+        <td>{{p.get_name}}</td>
+        <td>{{p.assignedDoctorName}}</td>
+        <td>{{p.mobile}}</td>
+        <td>
+          <a class="btn-action btn-reject" href="{% url 'discharge-patient' p.id  %}" title="Discharge">
+            <i class="fas fa-right-from-bracket"></i>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+
+{% endblock content %}

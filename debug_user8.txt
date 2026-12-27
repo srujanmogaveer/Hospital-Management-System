@@ -1,0 +1,6 @@
+User 8 DOES NOT EXIST.
+
+Searching for 'dark circles' appointment again:
+
+Checking Prajwal (User 11) appointments:
+Count: 0

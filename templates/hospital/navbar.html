@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+</head>
+
+<body>
+  <nav class="navbar">
+    <h2>🏥 Hospital System</h2>
+
+    <div style="display: flex; align-items: center;">
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/aboutus" style="color: #a5b4fc;">About Us</a>
+        <a href="/contactus" style="color: #a5b4fc;">Contact Us</a>
+      </div>
+
+      <!-- Hamburger Icon -->
+      <button class="hamburger" id="hamburger-btn">
+        <div></div>
+        <div></div>
+        <div></div>
+      </button>
+
+      <!-- Dropdown Menu -->
+      <div class="nav-dropdown" id="nav-dropdown">
+        <a href="/adminclick">Admin</a>
+        <a href="/doctorclick">Doctor</a>
+        <a href="/patientclick">Patient</a>
+      </div>
+    </div>
+  </nav>
+
+  <script>
+    const hamburger = document.getElementById('hamburger-btn');
+    const dropdown = document.getElementById('nav-dropdown');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      dropdown.classList.toggle('show');
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !dropdown.contains(e.target)) {
+        hamburger.classList.remove('active');
+        dropdown.classList.remove('show');
+      }
+    });
+  </script>
+</body>
+
+</html>

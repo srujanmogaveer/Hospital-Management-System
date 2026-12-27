@@ -1,0 +1,200 @@
+{% extends 'hospital/admin_base.html' %}
+{% load widget_tweaks %}
+{% block content %}
+
+<h2 style="text-align:center; color:white; font-family:'Poppins', sans-serif; margin-bottom: 20px;">Update Doctor
+  Details</h2>
+
+<div class="glass-card-large" style="max-width: 900px;">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="row">
+      <!-- Left Column -->
+      <div class="col-md-6">
+        <div class="form-group">
+          <label style="color: #cbd5e1; margin-bottom: 8px; display: block;">First Name</label>
+          {% render_field userForm.first_name class="form-control" placeholder="First Name" %}
+        </div>
+
+        <div class="form-group">
+          <label style="color: #cbd5e1; margin-bottom: 8px; display: block;">Username</label>
+          {% render_field userForm.username class="form-control" placeholder="Username" %}
+        </div>
+
+        <div class="form-group">
+          <label style="color: #cbd5e1; margin-bottom: 8px; display: block;">Mobile</label>
+          {% render_field doctorForm.mobile class="form-control" placeholder="Mobile" id="id_mobile" %}
+          <input type="hidden" name="mobile" id="full_mobile">
+        </div>
+
+        <div class="form-group">
+          <label style="color: #cbd5e1; margin-bottom: 8px; display: block;">Department</label>
+          {% render_field doctorForm.department class="form-control" placeholder="Department" %}
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="col-md-6">
+        <div class="form-group">
+          <label style="color: #cbd5e1; margin-bottom: 8px; display: block;">Last Name</label>
+          {% render_field userForm.last_name class="form-control" placeholder="Last Name" %}
+        </div>
+
+        <div class="form-group">
+          <label style="color: #cbd5e1; margin-bottom: 8px; display: block;">Password</label>
+          {% render_field userForm.password class="form-control" placeholder="Password" %}
+        </div>
+
+        <div class="form-group">
+          <label style="color: #cbd5e1; margin-bottom: 8px; display: block;">Address</label>
+          {% render_field doctorForm.address class="form-control" placeholder="Address" %}
+        </div>
+
+        <div class="form-group">
+          <label style="color: #cbd5e1; margin-bottom: 8px; display: block;">Profile Picture</label>
+          {% render_field doctorForm.profile_pic class="form-control" %}
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+      <button type="submit" class="btn" style="width: 200px;">Update Details</button>
+    </div>
+
+  </form>
+</div>
+
+<!-- intl-tel-input CSS & JS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var input = document.querySelector("#id_mobile");
+
+    // The input might already contain the full number (e.g. +919876543210)
+    // intl-tel-input will automatically parse it if it starts with +
+
+    var iti = window.intlTelInput(input, {
+      separateDialCode: true,
+      initialCountry: "in",
+      utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
+    });
+
+    // Manually format if there is an initial value
+    if (input.value && input.value.startsWith("+")) {
+      iti.setNumber(input.value);
+    }
+
+
+    var form = document.querySelector("form");
+    form.addEventListener("submit", function (e) {
+      // Remove any non-digit chars from the input
+      var localNum = input.value.replace(/\D/g, '');
+
+      // Frontend Validation: enforce exactly 10 digits before submission
+      if (localNum.length !== 10) {
+        e.preventDefault(); // Stop submission
+        alert("Please enter a valid 10-digit mobile number.");
+        input.focus();
+        return false;
+      }
+
+      if (localNum.length > 0) {
+        var dialCode = iti.getSelectedCountryData().dialCode;
+        document.querySelector("#full_mobile").value = "+" + dialCode + localNum;
+        // rename the original input so it doesn't get submitted directly as 'mobile'
+        input.name = "mobile_local";
+      } else {
+        // Fallback if empty
+        document.querySelector("#full_mobile").value = iti.getNumber();
+      }
+    });
+
+  });
+</script>
+
+<style>
+  /* Fix intl-tel-input dropdown styling for the glass UI */
+  .iti {
+    width: 100%;
+    display: block;
+  }
+
+  .iti__country-list {
+    background-color: rgba(30, 41, 59, 1);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .iti__country {
+    padding: 10px;
+  }
+
+  .iti__country.iti__highlight {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .iti__selected-dial-code {
+    color: #f8fafc;
+  }
+</style>
+
+<style>
+  /* Clean up the form fields rendered by widget_tweaks */
+  select.form-control,
+  input.form-control,
+  textarea.form-control {
+    width: 100%;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: white;
+    outline: none;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    height: auto;
+  }
+
+  select.form-control option {
+    background: #1e1b4b;
+    color: white;
+  }
+
+  .form-control:focus {
+    background: rgba(15, 23, 42, 0.8);
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+  }
+
+  input[type="file"].form-control {
+    padding: 12px;
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+  }
+
+  /* Style for Django's default ClearableFileInput output */
+  .form-group a {
+    color: #6366f1;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  
+  .form-group a:hover {
+    color: #818cf8;
+    text-decoration: underline;
+  }
+
+  .form-group label[for$="-clear_id"] {
+    color: #cbd5e1;
+    margin-left: 8px;
+  }
+  
+  .form-group br {
+    display: none;
+  }
+</style>
+
+{% endblock content %}

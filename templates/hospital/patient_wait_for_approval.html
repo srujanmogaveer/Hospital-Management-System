@@ -1,0 +1,24 @@
+{% extends 'hospital/homebase.html' %}
+{% load static %}
+
+{% block content %}
+<div class="glass-card">
+  <div class="icon-container" style="color: #fbbf24; font-size: 3rem; margin-bottom: 20px;">⏳</div>
+  <h2>Account Pending</h2>
+  <div style="text-align: center; color: #cbd5e1; margin-bottom: 30px; line-height: 1.6;">
+    <p style="font-size: 1.2rem; font-weight: 500; color: white;">Hello, {{request.user.first_name}}</p>
+    <p>
+      Your account is currently under review.
+      <br>Our team is verifying your profile details.
+    </p>
+    <p style="margin-top: 15px; font-size: 0.9rem; color: #94a3b8;">
+      Please check back later for confirmation.
+    </p>
+  </div>
+
+  <div style="display: flex; justify-content: center;">
+    <a href="/logout" class="btn"
+      style="width: auto; padding: 12px 40px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);">Logout</a>
+  </div>
+</div>
+{% endblock content %}

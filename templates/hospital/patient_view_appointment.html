@@ -1,0 +1,87 @@
+{% extends 'hospital/patient_base.html' %}
+{% block content %}
+
+<div style="padding: 0 15px; width: 100%; margin: 20px 0 0 0;">
+
+  <!-- Hero Header -->
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px;">
+    <h2 class="hero-text" style="font-size: 2rem; margin: 0; text-align: left;">Your Appointments</h2>
+    <a href="/patient-book-appointment" class="glass-button"
+      style="text-decoration: none; padding: 10px 20px; display: inline-flex; align-items: center; gap: 8px;">
+      <i class="fa fa-plus"></i> Book New
+    </a>
+  </div>
+
+  <!-- Appointments Table -->
+  <div class="glass-card" style="padding: 0; overflow: hidden; max-width: 100%; margin: 0;">
+    <table class="glass-table" style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr style="background: rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+          <th
+            style="padding: 20px; text-align: left; color: #94a3b8; font-weight: 500; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;">
+            Doctor</th>
+          <th
+            style="padding: 20px; text-align: left; color: #94a3b8; font-weight: 500; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;">
+            Description</th>
+          <th
+            style="padding: 20px; text-align: left; color: #94a3b8; font-weight: 500; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;">
+            Date</th>
+          <th
+            style="padding: 20px; text-align: left; color: #94a3b8; font-weight: 500; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px;">
+            Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in appointments %}
+        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: background 0.2s;">
+          <td style="padding: 20px; color: white; display: flex; align-items: center; gap: 12px;">
+            <div
+              style="width: 36px; height: 36px; background: rgba(59, 130, 246, 0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #60a5fa;">
+              <i class="fa fa-user-md"></i>
+            </div>
+            <span style="font-weight: 500;">{{a.doctorName}}</span>
+          </td>
+          <td style="padding: 20px; color: #cbd5e1;">{{a.description}}</td>
+          <td style="padding: 20px; color: #cbd5e1;">{{a.appointmentDate}}</td>
+          <td style="padding: 20px;">
+            {% if a.status %}
+            <span
+              style="background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
+              <i class="fa fa-check-circle" style="font-size: 0.8em;"></i> Confirmed
+            </span>
+            {% else %}
+            <span
+              style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
+              <i class="fa fa-clock-o" style="font-size: 0.8em;"></i> Pending
+            </span>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" style="padding: 40px; text-align: center; color: #94a3b8;">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+              <div
+                style="width: 60px; height: 60px; background: rgba(255, 255, 255, 0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <i class="fa fa-calendar-o" style="font-size: 1.5rem; opacity: 0.5;"></i>
+              </div>
+              <p style="margin: 0;">No appointments found</p>
+              <a href="/patient-book-appointment" style="color: #60a5fa; text-decoration: none; font-size: 0.9rem;">Book
+                your first appointment &rarr;</a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  /* Hover effect for rows */
+  tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02) !important;
+  }
+</style>
+
+{% endblock content %}

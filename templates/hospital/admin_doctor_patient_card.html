@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+
+<head>
+</head>
+
+<body>
+  <div class="grid-container"
+    style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; padding: 40px 20px;">
+
+    <!-- Admin Card -->
+    <div class="glass-card" style="margin: 0; min-width: 300px; text-align: center; padding: 30px;">
+      <div class="icon-container" style="font-size: 4rem; margin-bottom: 20px;">👨‍💼</div>
+      <h3 style="margin-bottom: 20px;">Admin</h3>
+      <a href="/adminclick" class="btn" style="text-decoration: none; display: inline-block;">Login as Admin</a>
+    </div>
+
+    <!-- Doctor Card -->
+    <div class="glass-card" style="margin: 0; min-width: 300px; text-align: center; padding: 30px;">
+      <div class="icon-container" style="font-size: 4rem; margin-bottom: 20px;">👨‍⚕️</div>
+      <h3 style="margin-bottom: 20px;">Doctor</h3>
+      <a href="/doctorclick" class="btn" style="text-decoration: none; display: inline-block;">Login as Doctor</a>
+    </div>
+
+    <!-- Patient Card -->
+    <div class="glass-card" style="margin: 0; min-width: 300px; text-align: center; padding: 30px;">
+      <div class="icon-container" style="font-size: 4rem; margin-bottom: 20px;">🤕</div>
+      <h3 style="margin-bottom: 20px;">Patient</h3>
+      <a href="/patientclick" class="btn" style="text-decoration: none; display: inline-block;">Login as Patient</a>
+    </div>
+
+  </div>
+</body>
+
+</html>
